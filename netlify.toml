@@ -1,0 +1,17 @@
+[build]
+  command = "npm install --legacy-peer-deps --no-audit --no-fund && npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+
+[[redirects]]
+  from = "/sitemaps/runbooks-:chunk.xml"
+  to = "/sitemaps/runbooks/:chunk.xml"
+  status = 200
+  force = true
+
+
+[functions]
+  directory = "netlify/functions"
